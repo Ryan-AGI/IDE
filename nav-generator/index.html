@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Page Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">My Nav</div>
+            <nav id="nav-menu">
+                <!-- Group links injected here -->
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btn-open-editor" class="btn primary">Add / Edit Groups</button>
+                <button id="btn-export" class="btn success">Export HTML</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Grids injected here -->
+            <div class="empty-state">
+                <h2>Welcome!</h2>
+                <p>Click "Add / Edit Groups" to start building your navigation page.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Editor Modal -->
+    <div id="editor-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Navigation Groups</h3>
+                <button id="btn-close-editor" class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Group Name</label>
+                    <input type="text" id="input-group-name" placeholder="e.g., Search Engines">
+                </div>
+                <div class="form-group">
+                    <label>Links (Format: "Title - URL" or "URL | Title")</label>
+                    <textarea id="input-links" rows="10" placeholder="Google - https://google.com&#10;https://github.com | GitHub"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Column Count (Default: 5)</label>
+                    <input type="number" id="input-cols" value="5" min="1" max="10">
+                </div>
+                <button id="btn-add-group" class="btn primary">Add / Update Group</button>
+
+                <hr>
+
+                <h4>Existing Groups</h4>
+                <ul id="group-list">
+                    <!-- List of groups to edit/delete -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
